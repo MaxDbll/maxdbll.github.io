@@ -30,6 +30,8 @@ export type Projet = {
   /** affiche les captures de téléphone dans un cadre de smartphone ; valeur = couleur de fond de l'app,
    *  utilisée pour la marge de l'écran, ou 'degrade' pour que la marge prolonge les bords de chaque capture */
   mockup?: string;
+  /** contributeurs, affichés dans « open liens » sur la page projet */
+  contributeurs?: { nom: string; url?: string }[];
   /** affiche les captures paysage côte à côte, deux par ligne, au lieu d'une par ligne */
   webCoteACote?: boolean;
 };
@@ -132,6 +134,7 @@ target 3:00`,
   {
     slug: 'elementalia',
     nom: 'elementalia',
+    contributeurs: [{ nom: 'Léo Kling', url: 'https://leok.dev' }],
     mockup: 'degrade',
     resume:
       'Jeu de cartes mobile au tour par tour inspiré de Régicide : sorts élémentaires, combats de boss et mode infini. Traduit en 6 langues.',

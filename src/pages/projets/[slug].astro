@@ -167,7 +167,7 @@ const imagesApresTexte = capturesApp.length > 0 || !!projet.code;
 
     <section>
       <p class="prompt">open liens</p>
-      <div class="contact">
+      <div class="contact liens">
         {
           projet.statut && (
             <>
@@ -189,6 +189,22 @@ const imagesApresTexte = capturesApp.length > 0 || !!projet.code;
             <>
               <span class="muted">code</span>
               <span class="muted"># privé</span>
+            </>
+          )
+        }
+        {
+          projet.contributeurs && projet.contributeurs.length > 0 && (
+            <>
+              <span class="muted">contributeur</span>
+              <span>
+                {projet.contributeurs.map((m, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    {m.url ? <a href={m.url}>{m.nom} ↗</a> : m.nom}
+                    <span class="coeur" aria-hidden="true"> ♥</span>
+                  </>
+                ))}
+              </span>
             </>
           )
         }

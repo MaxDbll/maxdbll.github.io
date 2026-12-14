@@ -161,6 +161,14 @@ h1 {
   grid-template-columns: 80px minmax(0, 1fr);
   gap: 4px 16px;
 }
+/* cœur après le nom d'un contributeur */
+.coeur {
+  color: var(--accent);
+}
+/* liens des pages projets : colonne plus large pour « contributeur » */
+.contact.liens {
+  grid-template-columns: 110px minmax(0, 1fr);
+}
 
 footer {
   padding-top: 24px;
