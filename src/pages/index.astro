@@ -57,7 +57,7 @@ const lienPlayground = `https://brewlang.github.io/playground/#src=${Buffer.from
         {
           projets.map((p) => (
             <li>
-              <span class="nom"><a href={`/projets/${p.slug}/`}>{p.nom}/</a></span>
+              <span class="nom"><a href={`/projets/${p.slug}/`}>{p.nom}<span class="slash">/</span></a></span>
               <div class="detail">
                 <span class="body">{p.resume}</span>
                 <Tags tags={p.tags} />

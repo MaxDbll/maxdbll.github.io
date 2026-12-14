@@ -202,7 +202,14 @@ footer {
   gap: 12px;
 }
 .projets .nom a {
-  text-decoration: none;
+  /* pointillés : lien vers une page du site (les liens externes ont un trait plein et ↗) */
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+/* le « / » final n'est pas souligné (un inline-block ne reçoit pas le soulignement du lien) */
+.projets .nom .slash {
+  display: inline-block;
 }
 .projets .nom a:hover {
   color: var(--accent);
