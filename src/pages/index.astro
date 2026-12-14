@@ -7,6 +7,25 @@ const email = 'maxence.duboille@ik.me';
 const github = 'https://github.com/MaxDbll';
 const linkedin = 'https://fr.linkedin.com/in/maxence-duboille-26718712a';
 const annee = new Date().getFullYear();
+
+// Ma recette préférée, affichée dans la section café et ouverte telle quelle dans le playground
+const recette = `---
+title: V60 - Coarse & Low Temperature
+---
+
+@V60 20g 280g 88°C
+grind coarse
+
+/rinse
+/level-bed
+
+0:00 60g ~10s bloom spiral
+0:10 /swirl
+0:45 130g ~15s spiral
+1:15 205g ~15s spiral
+1:45 280g ~15s spiral
+2:00 /swirl`;
+const lienPlayground = `https://brewlang.github.io/playground/#src=${Buffer.from(recette).toString('base64url')}`;
 ---
 
 <Base
@@ -59,27 +78,12 @@ const annee = new Date().getFullYear();
 
     <section id="cafe">
       <p class="prompt">cat pause-cafe.brew</p>
-      <pre class="brew" aria-label="Ma recette V60 préférée, écrite en brewlang : mouture grossière et eau à 88 °C"><code class="language-brew">---
-title: V60 - Coarse &amp; Low Temperature
----
-
-@V60 20g 280g 88°C
-grind coarse
-
-/rinse
-/level-bed
-
-0:00 60g ~10s bloom spiral
-0:10 /swirl
-0:45 130g ~15s spiral
-1:15 205g ~15s spiral
-1:45 280g ~15s spiral
-2:00 /swirl</code></pre>
+      <pre class="brew" aria-label="Ma recette V60 préférée, écrite en brewlang : mouture grossière et eau à 88 °C"><code class="language-brew">{recette}</code></pre>
       <p class="body">
         Le café de spécialité, c'est mon autre langage : V60, moka, AeroPress… et plein d'autres. J'ai fini par créer
         brewlang pour écrire mes recettes comme du code.
       </p>
-      <p class="muted small"><a href="https://brewlang.github.io/playground/">essayer cette recette dans le playground ↗</a></p>
+      <p class="muted small"><a href={lienPlayground}>essayer cette recette dans le playground ↗</a></p>
     </section>
 
     <section id="contact">
