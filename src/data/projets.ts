@@ -43,7 +43,7 @@ export const projets: Projet[] = [
     webCoteACote: true,
     mockup: '#1e1e20',
     resume:
-      'Application mobile de cupping de café de spécialité : protocoles SCA, cupping à l’aveugle, radar d’arômes, export PDF et résumés par IA. Une application web permet de partager les résultats d’une session à plusieurs.',
+      'Application mobile de cupping pour le café de spécialité : formulaires SCA, dégustation à l’aveugle, radar d’arômes et dashboard web pour comparer à plusieurs.',
     tags: ['flutter', 'firebase', 'react', 'cloudflare'],
     plateformes: ['android', 'ios', 'web'],
     liens: [
@@ -91,7 +91,7 @@ export const projets: Projet[] = [
     slug: 'brewlang',
     nom: 'brewlang',
     resume:
-      'Un langage texte open source pour écrire des recettes de café comme dans un carnet, que des outils peuvent vérifier, formater et mettre à l’échelle. Avec playground web et plugin Obsidian.',
+      'Un langage texte open source pour écrire ses recettes de café, avec un playground web et un plugin Obsidian.',
     tags: ['typescript', 'dsl', 'cli', 'obsidian'],
     plateformes: ['web', 'obsidian'],
     liens: [
@@ -161,7 +161,7 @@ target 3:00`,
     nom: 'bally',
     mockup: '#0d0a27',
     resume:
-      'Jeu de soirée multijoueur entre amis : chacun répond à une question par oui ou non, puis devine combien de joueurs ont dit oui. On rejoint la partie avec un code, depuis son téléphone.',
+      'Jeu de soirée multijoueur, chacun sur son téléphone : on répond par oui ou non, puis on devine combien de joueurs ont dit oui.',
     tags: ['flutter', 'supabase'],
     plateformes: ['android', 'ios'],
     liens: [],
