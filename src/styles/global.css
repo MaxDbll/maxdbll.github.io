@@ -137,7 +137,7 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 24px;
-  padding: 16px 0;
+  padding: 22px 0;
   border-top: 1px solid var(--line);
 }
 .projets > li:last-child {
