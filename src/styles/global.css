@@ -334,19 +334,40 @@ footer {
   font-size: 12px;
   line-height: 1.5;
 }
+/* mobile : un écran de laptop en portrait n'a pas de sens, on retire le cadre :
+   le code puis le rendu, l'un sous l'autre, comme les autres blocs du site */
 @media (max-width: 640px) {
   .laptop-ecran {
-    margin: 0 3%;
-    padding: 12px 8px 8px;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+  .laptop-ecran::before,
+  .laptop-base {
+    display: none;
   }
   .laptop-contenu {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
+    gap: 12px;
     aspect-ratio: auto;
+    overflow: visible;
+    background: none;
   }
   .laptop-contenu .brew {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .laptop-apercu {
+    padding: 0;
+    background: none;
+    justify-content: flex-start;
+  }
+  .laptop-apercu img {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 8px;
   }
 }
 
