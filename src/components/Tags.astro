@@ -1,0 +1,73 @@
+---
+import {
+  siAndroid,
+  siCloudflare,
+  siDart,
+  siFirebase,
+  siFlutter,
+  siApple,
+  siObsidian,
+  siReact,
+  siSupabase,
+  siTypescript,
+  type SimpleIcon,
+} from 'simple-icons';
+
+interface Props {
+  tags: string[];
+  /** nom accessible de la liste */
+  label?: string;
+  /** liens affichés à la suite des tags, sur la même ligne */
+  liens?: { label: string; url: string }[];
+}
+const { tags, liens = [], label = 'Technologies' } = Astro.props;
+
+// Logos des technos (Simple Icons, CC0). Un tag absent d'ici utilise une icône générique ci-dessous.
+const logos: Record<string, SimpleIcon> = {
+  android: siAndroid,
+  cloudflare: siCloudflare,
+  dart: siDart,
+  firebase: siFirebase,
+  flutter: siFlutter,
+  ios: siApple,
+  obsidian: siObsidian,
+  react: siReact,
+  supabase: siSupabase,
+  typescript: siTypescript,
+};
+
+// Icônes génériques au trait pour les tags sans logo de marque
+const generiques: Record<string, string> = {
+  cli: '<path d="m5 7 5 5-5 5M12 17h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  web: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="2"/>',
+  dsl: '<path d="M8 4c-2 0-3 1-3 3v2c0 1.5-1 2.5-2 3 1 .5 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5 1 2.5 2 3-1 .5-2 1.5-2 3v2c0 2-1 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+};
+const defaut = '<circle cx="12" cy="12" r="4" fill="currentColor"/>';
+---
+
+<ul class="tags" aria-label={label}>
+  {
+    tags.map((tag) => {
+      const logo = logos[tag];
+      return (
+        <li class="tag">
+          {logo ? (
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={logo.path} fill="currentColor" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" aria-hidden="true" set:html={generiques[tag] ?? defaut} />
+          )}
+          {tag}
+        </li>
+      );
+    })
+  }
+  {
+    liens.map((l) => (
+      <li class="tag">
+        <a href={l.url}>{l.label} ↗</a>
+      </li>
+    ))
+  }
+</ul>

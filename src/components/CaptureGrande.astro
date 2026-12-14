@@ -1,0 +1,25 @@
+---
+// Une capture affichée en grand avec sa légende : pleine largeur (paysage) ou largeur limitée (carre)
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  c: { src: ImageMetadata; legende: string };
+  carre?: boolean;
+  /** affichée sur une demi-largeur (deux captures côte à côte) */
+  demi?: boolean;
+}
+const { c, carre = false, demi = false } = Astro.props;
+---
+
+<figure class:list={['capture-grande', { carre }]}>
+  <a href={c.src.src} data-zoom data-legende={c.legende}>
+    <Image
+      src={c.src}
+      alt={c.legende}
+      widths={carre ? [340, 680] : [800, 1600]}
+      sizes={carre ? '(max-width: 640px) 90vw, 340px' : demi ? '(max-width: 640px) 90vw, 392px' : '(max-width: 848px) 90vw, 800px'}
+    />
+  </a>
+  <figcaption># {c.legende}</figcaption>
+</figure>

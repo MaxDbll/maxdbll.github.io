@@ -1,0 +1,205 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projets, type Projet, type Capture } from '../../data/projets';
+import Tags from '../../components/Tags.astro';
+import ArchiCuppy from '../../components/ArchiCuppy.astro';
+import Grande from '../../components/CaptureGrande.astro';
+import Zoom from '../../components/Zoom.astro';
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/projets/*/*.png', { eager: true });
+
+export function getStaticPaths() {
+  return projets.map((projet) => ({ params: { slug: projet.slug }, props: { projet } }));
+}
+
+const { projet } = Astro.props as { projet: Projet };
+const index = projets.findIndex((p) => p.slug === projet.slug);
+const suivant = projets[(index + 1) % projets.length];
+const charger = (c: Capture) => {
+  const image = images[`../../assets/projets/${projet.slug}/${c.fichier}`];
+  if (!image) throw new Error(`Capture introuvable : ${projet.slug}/${c.fichier}`);
+  return { ...c, src: image.default };
+};
+const captures = (projet.captures ?? []).map(charger);
+const apercu = projet.code?.apercu && charger(projet.code.apercu);
+const capturesApp = await Promise.all(
+  captures
+    .filter((c) => !c.format || c.format === 'portrait')
+    .map(async (c) => ({
+      ...c,
+      // mockup 'degrade' : la marge de l'écran reprend les couleurs de la capture (version 120 px floutée)
+      fond: projet.mockup === 'degrade' ? (await getImage({ src: c.src, width: 120, format: 'webp' })).src : undefined,
+    })),
+);
+const fondApp = projet.mockup && projet.mockup !== 'degrade' ? `--fond-app: ${projet.mockup}` : undefined;
+const capturesCarre = captures.filter((c) => c.format === 'carre');
+const capturesWeb = captures.filter((c) => c.format === 'paysage');
+// Avec des captures d'app ou un extrait de code : ceux-ci en haut, puis le texte, puis les autres images (carrées et web)
+const imagesApresTexte = capturesApp.length > 0 || !!projet.code;
+---
+
+<Base title={`${projet.nom} — Maxence Duboille`} description={projet.resume}>
+  <main>
+    <header class="top">
+      <span><a href="/">~/maxence-duboille</a>/projets/{projet.nom}</span>
+      <nav aria-label="Navigation principale">
+        <a href="/#projets">← tous les projets</a>
+      </nav>
+    </header>
+
+    <section>
+      <p class="prompt">cd projets/{projet.nom} &amp;&amp; cat README.md</p>
+      <h1>{projet.nom}<span class="cursor" aria-hidden="true"></span></h1>
+      <p class="body">{projet.resume}</p>
+      <div class="plateformes">
+        <span class="muted small">stack</span>
+        <Tags tags={projet.tags} />
+      </div>
+      <div class="plateformes">
+        <span class="muted small">plateformes</span>
+        <Tags tags={projet.plateformes} label="Plateformes" />
+      </div>
+    </section>
+
+    {
+      projet.code && (
+        <section>
+          <p class="prompt">cat {projet.code.fichier}</p>
+          <figure class="laptop">
+            <div class="laptop-ecran">
+              <div class:list={['laptop-contenu', { seul: !apercu }]}>
+                <pre class="brew" aria-label={projet.code.legende}><code class={`language-${projet.code.langage}`}>{projet.code.contenu}</code></pre>
+                {apercu && (
+                  <a class="laptop-apercu" href={apercu.src.src} data-zoom data-legende={apercu.legende}>
+                    <Image src={apercu.src} alt={apercu.legende} widths={[400, 800]} sizes="(max-width: 640px) 80vw, 340px" />
+                  </a>
+                )}
+              </div>
+            </div>
+            <div class="laptop-base" aria-hidden="true"></div>
+            {apercu && <figcaption># {projet.code.legende}, et à droite {apercu.legende.charAt(0).toLowerCase() + apercu.legende.slice(1)}</figcaption>}
+          </figure>
+        </section>
+      )
+    }
+
+    {
+      capturesApp.length > 0 && (
+        <section>
+          <p class="prompt">open captures/</p>
+          <ul class:list={['captures', { mockup: projet.mockup }]} style={fondApp}>
+            {capturesApp.map((c) => (
+              <li>
+                <figure>
+                  <a href={c.src.src} data-zoom data-legende={c.legende} class="ecran">
+                    {c.fond && (
+                      <span class="halo" aria-hidden="true">
+                        <span style={`background-image: url(${c.fond})`} />
+                      </span>
+                    )}
+                    <Image src={c.src} alt={c.legende} widths={[240, 480]} sizes="(max-width: 640px) 45vw, 192px" />
+                  </a>
+                  <figcaption># {c.court ?? c.legende}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      !imagesApresTexte && (capturesWeb.length > 0 || capturesCarre.length > 0) && (
+        <section>
+          <p class="prompt">{capturesApp.length > 0 ? 'open partage/' : 'open captures/'}</p>
+          {capturesCarre.map((c) => <Grande c={c} carre />)}
+          <div class:list={['captures-web', { cote: projet.webCoteACote }]}>
+            {capturesWeb.map((c) => <Grande c={c} demi={projet.webCoteACote} />)}
+          </div>
+        </section>
+      )
+    }
+
+    <section>
+      <p class="prompt">ls fonctionnalites/</p>
+      <ul class="liste">
+        {projet.points.map((point) => <li class="body">{point}</li>)}
+      </ul>
+    </section>
+
+    <section>
+      <p class="prompt">cat stack.txt</p>
+      <ul class="liste">
+        {projet.stack.map((s) => <li class="body">{s}</li>)}
+      </ul>
+    </section>
+
+    {
+      projet.slug === 'cuppy' && (
+        <section>
+          <p class="prompt">cat archi.txt</p>
+          <ArchiCuppy />
+          <ul class="liste">
+            <li class="body">Local d'abord : les sessions vivent sur le téléphone, sans compte ni réseau.</li>
+            <li class="body">Un QR code transmet la session d'un téléphone à l'autre, hors ligne.</li>
+            <li class="body">
+              Pour comparer, chacun publie ses notes dans Firestore ; une API sur Cloudflare Workers les sert au
+              dashboard web, en lecture seule.
+            </li>
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      imagesApresTexte && (capturesWeb.length > 0 || capturesCarre.length > 0) && (
+        <section>
+          <p class="prompt">{capturesApp.length > 0 ? 'open partage/' : 'open captures/'}</p>
+          {capturesCarre.map((c) => <Grande c={c} carre />)}
+          <div class:list={['captures-web', { cote: projet.webCoteACote }]}>
+            {capturesWeb.map((c) => <Grande c={c} demi={projet.webCoteACote} />)}
+          </div>
+        </section>
+      )
+    }
+
+    <section>
+      <p class="prompt">open liens</p>
+      <div class="contact">
+        {
+          projet.statut && (
+            <>
+              <span class="muted">statut</span>
+              <span class="statut"># {projet.statut}</span>
+            </>
+          )
+        }
+        {
+          projet.liens.map((l) => (
+            <>
+              <span class="muted">{l.role ?? (l.url.includes('github.com') ? 'code' : 'site')}</span>
+              <a href={l.url}>{l.label} ↗</a>
+            </>
+          ))
+        }
+        {
+          !projet.liens.some((l) => l.url.includes('github.com')) && (
+            <>
+              <span class="muted">code</span>
+              <span class="muted"># privé</span>
+            </>
+          )
+        }
+      </div>
+    </section>
+
+    <footer class="nav-projet">
+      <a href="/#projets">← retour</a>
+      <a href="/#contact">contact</a>
+      <a href={`/projets/${suivant.slug}/`}>{suivant.nom}/ →</a>
+    </footer>
+  </main>
+  <Zoom />
+</Base>

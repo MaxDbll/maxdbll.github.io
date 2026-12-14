@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import { projets } from '../data/projets';
+import Tags from '../components/Tags.astro';
+
+const email = 'maxence.duboille@ik.me';
+const github = 'https://github.com/MaxDbll';
+const linkedin = 'https://fr.linkedin.com/in/maxence-duboille-26718712a';
+const annee = new Date().getFullYear();
+---
+
+<Base
+  title="Maxence Duboille"
+  description="Concepteur et développeur d'applications mobiles, PC et web. ERP le jour, projets passion le soir, souvent autour du café de spécialité ou des jeux."
+>
+  <main>
+    <header class="top">
+      <span>~/maxence-duboille</span>
+      <nav aria-label="Navigation principale">
+        <a href="#projets">projets</a>
+        <a href="#cafe">café</a>
+        <a href="#contact">contact</a>
+      </nav>
+    </header>
+
+    <section>
+      <p class="prompt">whoami</p>
+      <h1>Maxence Duboille<span class="cursor" aria-hidden="true"></span></h1>
+      <p class="body">
+        Concepteur et développeur d'applications mobiles, PC et web. ERP le jour, projets passion le soir, souvent
+        autour du café de spécialité ou des jeux.
+      </p>
+    </section>
+
+    <section id="projets">
+      <p class="prompt">ls projets/</p>
+      <ul class="projets">
+        {
+          projets.map((p) => (
+            <li>
+              <span class="nom"><a href={`/projets/${p.slug}/`}>{p.nom}/</a></span>
+              <div class="detail">
+                <span class="body">{p.resume}</span>
+                <Tags tags={p.tags} />
+                {(p.liens.length > 0 || p.statut) && (
+                  <span class="liens-projet">
+                    {p.liens.map((l) => (
+                      <a href={l.url}>{l.label} ↗</a>
+                    ))}
+                    {p.statut && <span class="statut"># {p.statut}</span>}
+                  </span>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="cafe">
+      <p class="prompt">cat pause-cafe.brew</p>
+      <pre class="brew" aria-label="Ma recette V60 préférée, écrite en brewlang : mouture grossière et eau à 88 °C"><code class="language-brew">---
+title: V60 - Coarse &amp; Low Temperature
+---
+
+@V60 20g 280g 88°C
+grind coarse
+
+/rinse
+/level-bed
+
+0:00 60g ~10s bloom spiral
+0:10 /swirl
+0:45 130g ~15s spiral
+1:15 205g ~15s spiral
+1:45 280g ~15s spiral
+2:00 /swirl</code></pre>
+      <p class="body">
+        Le café de spécialité, c'est mon autre langage : V60, moka, AeroPress… et plein d'autres. J'ai fini par créer
+        brewlang pour écrire mes recettes comme du code.
+      </p>
+      <p class="muted small"><a href="https://brewlang.github.io/playground/">essayer cette recette dans le playground ↗</a></p>
+    </section>
+
+    <section id="contact">
+      <p class="prompt">contact</p>
+      <div class="contact">
+        <span class="muted">email</span><a href={`mailto:${email}`}>{email}</a>
+        <span class="muted">github</span><a href={github}>github.com/MaxDbll</a>
+        <span class="muted">linkedin</span><a href={linkedin}>in/maxence-duboille</a>
+      </div>
+    </section>
+
+    <footer>© {annee} · infusé au v60</footer>
+  </main>
+</Base>

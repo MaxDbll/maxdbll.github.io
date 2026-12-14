@@ -1,0 +1,29 @@
+---
+// Agrandit une capture au clic, au-dessus de la page ; Échap ou un clic referme
+---
+
+<dialog class="zoom" aria-label="Capture agrandie">
+  <figure>
+    <img alt="" />
+    <figcaption></figcaption>
+  </figure>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('dialog.zoom');
+  if (dialog) {
+    const img = dialog.querySelector('img')!;
+    const legende = dialog.querySelector('figcaption')!;
+    document.querySelectorAll<HTMLAnchorElement>('a[data-zoom]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        img.src = a.href;
+        img.alt = a.dataset.legende ?? '';
+        legende.textContent = `# ${a.dataset.legende ?? ''}`;
+        dialog.showModal();
+      });
+    });
+    dialog.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => img.removeAttribute('src'));
+  }
+</script>
