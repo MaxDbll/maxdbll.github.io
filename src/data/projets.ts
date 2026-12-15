@@ -1,5 +1,6 @@
-/** role : intitulé affiché devant le lien sur la page projet (par défaut « site » ou « code ») */
-export type Lien = { label: string; url: string; role?: string };
+/** role : intitulé affiché devant le lien sur la page projet (par défaut « site » ou « code »)
+ *  accueil : false pour ne pas afficher le lien dans la liste de l'accueil (seulement sur la page projet) */
+export type Lien = { label: string; url: string; role?: string; accueil?: boolean };
 
 /** capture d'écran : fichier dans src/assets/projets/<slug>/ + légende (texte alternatif et zoom)
  *  court : légende courte affichée sous une capture de téléphone
@@ -48,7 +49,8 @@ export const projets: Projet[] = [
     plateformes: ['android', 'ios', 'web'],
     liens: [
       { label: 'cuppy.coffee', url: 'https://cuppy.coffee/' },
-      { label: 'session partagée', url: 'https://share.cuppy.coffee/kw2mn76TQs', role: 'démo' },
+      { label: 'session partagée', url: 'https://share.cuppy.coffee/kw2mn76TQs', role: 'démo', accueil: false },
+      { label: 'instagram', url: 'https://www.instagram.com/cuppy.coffee.app', role: 'instagram' },
     ],
     points: [
       'Cupping à l’aveugle : les échantillons sont mélangés automatiquement',
@@ -140,8 +142,8 @@ target 3:00`,
       'Jeu de cartes mobile au tour par tour inspiré de Régicide : sorts élémentaires, combats de boss et mode infini. Traduit en 6 langues.',
     tags: ['flutter', 'dart'],
     plateformes: ['android', 'ios'],
-    liens: [],
-    statut: 'bientôt sur les stores',
+    liens: [{ label: 'app store', url: 'https://apps.apple.com/fr/app/elementalia/id6736719493', role: 'ios' }],
+    statut: 'bientôt sur android',
     points: [
       'Moteur de jeu : combos, défense, potions, boss élémentaires, mode infini, sauvegardes',
       'Interface adaptée à 11 tailles d’écran, plusieurs langues et tailles de texte',

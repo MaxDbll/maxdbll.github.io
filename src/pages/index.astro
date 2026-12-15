@@ -61,9 +61,9 @@ const lienPlayground = `https://brewlang.github.io/playground/#src=${Buffer.from
               <div class="detail">
                 <span class="body">{p.resume}</span>
                 <Tags tags={p.tags} />
-                {(p.liens.length > 0 || p.statut) && (
+                {(p.liens.some((l) => l.accueil !== false) || p.statut) && (
                   <span class="liens-projet">
-                    {p.liens.map((l) => (
+                    {p.liens.filter((l) => l.accueil !== false).map((l) => (
                       <a href={l.url}>{l.label} ↗</a>
                     ))}
                     {p.statut && <span class="statut"># {p.statut}</span>}
