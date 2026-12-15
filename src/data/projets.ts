@@ -159,6 +159,7 @@ target 3:00`,
   {
     slug: 'bally',
     nom: 'bally',
+    contributeurs: [{ nom: 'Maryline Baudrouet', url: 'https://maryline.me' }],
     mockup: '#0d0a27',
     resume:
       'Jeu de soirée multijoueur, chacun sur son téléphone : on répond par oui ou non, puis on devine combien de joueurs ont dit oui.',
