@@ -142,8 +142,10 @@ target 3:00`,
       'Jeu de cartes mobile au tour par tour inspiré de Régicide : sorts élémentaires, combats de boss et mode infini. Traduit en 6 langues.',
     tags: ['flutter', 'dart'],
     plateformes: ['android', 'ios'],
-    liens: [{ label: 'app store', url: 'https://apps.apple.com/fr/app/elementalia/id6736719493', role: 'ios' }],
-    statut: 'bientôt sur android',
+    liens: [
+      { label: 'google play', url: 'https://play.google.com/store/apps/details?id=com.elementalia.game', role: 'android' },
+      { label: 'app store', url: 'https://apps.apple.com/fr/app/elementalia/id6736719493', role: 'ios' },
+    ],
     points: [
       'Moteur de jeu : combos, défense, potions, boss élémentaires, mode infini, sauvegardes',
       'Interface adaptée à 11 tailles d’écran, plusieurs langues et tailles de texte',
